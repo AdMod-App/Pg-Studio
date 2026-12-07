@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PG STUDIO — Custom A4 Photo Frame Catalog</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #16a34a;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.3rem; color: var(--primary); font-weight: 800; letter-spacing: 0.02em; }
+    .brand p { font-size: 0.84rem; color: var(--muted); }
+    .header-wa {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 36px 24px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { font-size: 1.8rem; margin-bottom: 8px; }
+    .hero p { opacity: 0.92; max-width: 640px; margin: 0 auto; font-size: 0.98rem; }
+
+    /* 6 Category Cards Grid */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12); }
+    .cat-thumb {
+      height: 220px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .cat-card:hover .cat-thumb img { transform: scale(1.04); }
+    .cat-count {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cat-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .cat-body h3 { font-size: 1.15rem; margin-bottom: 5px; color: var(--text); }
+    .cat-body p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .cat-link { margin-top: auto; color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+
+    /* Category Detail View */
+    .hidden { display: none !important; }
+    .topbar-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .back-btn:hover { background: #f1f5f9; }
+    .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .section-title { font-size: 1.5rem; margin-bottom: 18px; color: var(--primary); }
+
+    /* Frames Grid */
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+    .frame-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .frame-preview {
+      height: 280px;
+      background: #eef2f6;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .frame-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.14);
+    }
+    .frame-info { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .badge.landscape { background: #fef3c7; color: #92400e; }
+    .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .order-btn {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border: 6px solid #fff; border-radius: 6px; }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand" onclick="showHome()" style="cursor:pointer;">
+        <h1>PG STUDIO</h1>
+        <p>Custom A4 Photo Frames, Gifts &amp; Instant Printing</p>
+      </div>
+      <a class="header-wa" id="topWaBtn" href="#" target="_blank">Order on WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW: 6 CATEGORIES -->
+    <section id="homeView">
+      <div class="hero">
+        <h2>PG STUDIO — A4 Photo Frame Catalog</h2>
+        <p>Select any category below to view Portrait &amp; Landscape frame templates ready for printing.</p>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- CATEGORY DETAIL VIEW -->
+    <section id="categoryView" class="hidden">
+      <div class="topbar-controls">
+        <button class="back-btn" onclick="showHome()">← Back to All Categories</button>
+        <div class="filter-group">
+          <button class="filter-btn active" onclick="setOrientation('all', this)">All A4 Designs</button>
+          <button class="filter-btn" onclick="setOrientation('portrait', this)">A4 Portrait (Vertical)</button>
+          <button class="filter-btn" onclick="setOrientation('landscape', this)">A4 Landscape (Horizontal)</button>
+        </div>
+      </div>
+      <h2 class="section-title" id="categoryHeading">Category Designs</h2>
+      <div class="frames-grid" id="framesGrid"></div>
+    </section>
+  </main>
+
+  <!-- ZOOM POPUP -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Full Frame Preview" />
+  </div>
+
+  <footer>
+    PG STUDIO • Custom A4 Portrait &amp; Landscape Photo Frames
+  </footer>
+
+  <script>
+    // 1. REPLACE WITH YOUR WHATSAPP NUMBER (WITH COUNTRY CODE, e.g. "919876543210")
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+    // 2. YOUR 6 CATEGORIES (Replace cover URLs with "images/cover-xxx.png" when ready)
+    const categories = [
+      {
+        id: "birthday",
+        title: "Birthday Photo Frame",
+        desc: "Celebration, cake, balloon & birthday collage A4 frames",
+        cover: "https://placehold.co/600x420/1e3a8a/ffffff?text=Birthday+Photo+Frame"
+      },
+      {
+        id: "kids",
+        title: "Kids Photo Frame",
+        desc: "Playful baby, childhood & milestone A4 frame designs",
+        cover: "https://placehold.co/600x420/6d28d9/ffffff?text=Kids+Photo+Frame"
+      },
+      {
+        id: "wedding",
+        title: "Wedding Photo Frame",
+        desc: "Classic gold, floral & bridal couple A4 frames",
+        cover: "https://placehold.co/600x420/92400e/ffffff?text=Wedding+Photo+Frame"
+      },
+      {
+        id: "moonlight",
+        title: "Moonlight Photo Frame",
+        desc: "Dreamy night-sky, romantic & serene A4 frame templates",
+        cover: "https://placehold.co/600x420/0f172a/e2e8f0?text=Moonlight+Photo+Frame"
+      },
+      {
+        id: "friendship",
+        title: "Friendship Photo Frame",
+        desc: "Group memories, best friends & modern collage frames",
+        cover: "https://placehold.co/600x420/065f46/ffffff?text=Friendship+Photo+Frame"
+      },
+      {
+        id: "death",
+        title: "Death Photo Frame",
+        desc: "Respectful memorial, tribute & remembrance A4 frames",
+        cover: "https://placehold.co/600x420/334155/f8fafc?text=Death+Photo+Frame"
+      }
+    ];
+
+    // 3. ADD YOUR FRAME TEMPLATES HERE
+    // Replace image URLs with "images/your-file.png"
+    const frames = [
+      // Birthday Photo Frame
+      { code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "https://placehold.co/420x594/1e3a8a/ffffff?text=BD-01+Portrait" },
+      { code: "BD-02", category: "birthday", orientation: "landscape", title: "Party Memories Landscape", image: "https://placehold.co/594x420/1d4ed8/ffffff?text=BD-02+Landscape" },
+
+      // Kids Photo Frame
+      { code: "KD-01", category: "kids", orientation: "portrait", title: "Little Star Kids Portrait", image: "https://placehold.co/420x594/6d28d9/ffffff?text=KD-01+Portrait" },
+      { code: "KD-02", category: "kids", orientation: "landscape", title: "Playful Moments Landscape", image: "https://placehold.co/594x420/7c3aed/ffffff?text=KD-02+Landscape" },
+
+      // Wedding Photo Frame
+      { code: "WD-01", category: "wedding", orientation: "portrait", title: "Royal Bridal Portrait", image: "https://placehold.co/420x594/92400e/ffffff?text=WD-01+Portrait" },
+      { code: "WD-02", category: "wedding", orientation: "landscape", title: "Golden Floral Landscape", image: "https://placehold.co/594x420/b45309/ffffff?text=WD-02+Landscape" },
+
+      // Moonlight Photo Frame
+      { code: "ML-01", category: "moonlight", orientation: "portrait", title: "Midnight Glow Portrait", image: "https://placehold.co/420x594/0f172a/e2e8f0?text=ML-01+Portrait" },
+      { code: "ML-02", category: "moonlight", orientation: "landscape", title: "Starlit Horizon Landscape", image: "https://placehold.co/594x420/1e293b/e2e8f0?text=ML-02+Landscape" },
+
+      // Friendship Photo Frame
+      { code: "FR-01", category: "friendship", orientation: "portrait", title: "Best Friends Portrait", image: "https://placehold.co/420x594/065f46/ffffff?text=FR-01+Portrait" },
+      { code: "FR-02", category: "friendship", orientation: "landscape", title: "Squad Collage Landscape", image: "https://placehold.co/594x420/047857/ffffff?text=FR-02+Landscape" },
+
+      // Death Photo Frame
+      { code: "DT-01", category: "death", orientation: "portrait", title: "In Loving Memory Portrait", image: "https://placehold.co/420x594/334155/f8fafc?text=DT-01+Portrait" },
+      { code: "DT-02", category: "death", orientation: "landscape", title: "Eternal Tribute Landscape", image: "https://placehold.co/594x420/475569/f8fafc?text=DT-02+Landscape" }
+    ];
+
+    let activeCategory = null;
+    let activeOrientation = "all";
+
+    document.getElementById("topWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello PG STUDIO, I want to order an A4 photo frame.")}`;
+
+    function renderHome() {
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = "";
+      categories.forEach(cat => {
+        const count = frames.filter(f => f.category === cat.id).length;
+        grid.innerHTML += `
+          <div class="cat-card" onclick="openCategory('${cat.id}')">
+            <div class="cat-thumb">
+              <img src="${cat.cover}" alt="${cat.title}" loading="lazy" />
+              <span class="cat-count">${count} Designs</span>
+            </div>
+            <div class="cat-body">
+              <h3>${cat.title}</h3>
+              <p>${cat.desc}</p>
+              <span class="cat-link">View Designs →</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openCategory(catId) {
+      activeCategory = catId;
+      activeOrientation = "all";
+      document.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
+      const catObj = categories.find(c => c.id === catId);
+      document.getElementById("categoryHeading").textContent = catObj.title + " — A4 Templates";
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("categoryView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      renderFrames();
+    }
+
+    function showHome() {
+      activeCategory = null;
+      document.getElementById("categoryView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setOrientation(type, btn) {
+      activeOrientation = type;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFrames();
+    }
+
+    function renderFrames() {
+      const grid = document.getElementById("framesGrid");
+      grid.innerHTML = "";
+      const filtered = frames.filter(f =>
+        f.category === activeCategory &&
+        (activeOrientation === "all" || f.orientation === activeOrientation)
+      );
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b;">No frames in this orientation yet.</p>`;
+        return;
+      }
+
+      filtered.forEach(f => {
+        const label = f.orientation === "portrait" ? "A4 Portrait" : "A4 Landscape";
+        const msg = encodeURIComponent(`Hello PG STUDIO, I want to print Frame Code: ${f.code} (${f.title}). Sending my photo now.`);
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+        grid.innerHTML += `
+          <div class="frame-card">
+            <div class="frame-preview" onclick="openLightbox('${f.image}')" title="Click to zoom">
+              <img src="${f.image}" alt="${f.title}" loading="lazy" />
+            </div>
+            <div class="frame-info">
+              <span class="badge ${f.orientation}">${label} • Code: ${f.code}</span>
+              <div class="frame-title">${f.title}</div>
+              <div class="frame-sub">A4 Print Ready • Tap image to zoom</div>
+              <a class="order-btn" href="${waUrl}" target="_blank">Order ${f.code} on WhatsApp</a>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
