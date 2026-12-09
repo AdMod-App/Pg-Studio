@@ -161,15 +161,15 @@
     .back-btn:hover { background: #f1f5f9; }
     .filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      padding: 8px 16px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
-      cursor: pointer;
+      cursor: default;
     }
-    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .section-title { font-size: 1.5rem; margin-bottom: 18px; color: var(--primary); }
 
@@ -216,7 +216,6 @@
       background: var(--primary-light);
       color: var(--primary);
     }
-    .badge.landscape { background: #fef3c7; color: #92400e; }
     .frame-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
     .frame-sub { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
     .card-actions {
@@ -375,7 +374,7 @@
     <section id="homeView">
       <div class="hero">
         <h2>PG STUDIO — A4 Photo Frame Catalog</h2>
-        <p>Select any category below to view Portrait &amp; Landscape frame templates ready for printing.</p>
+        <p>Select any category below to view all frame designs ready for printing.</p>
       </div>
       <div class="category-grid" id="categoryGrid"></div>
     </section>
@@ -385,9 +384,7 @@
       <div class="topbar-controls">
         <button type="button" class="back-btn" onclick="goBackToHome(event)">← Back to All Categories</button>
         <div class="filter-group">
-          <button type="button" class="filter-btn active" onclick="setOrientation('all', this)">All A4 Designs</button>
-          <button type="button" class="filter-btn" onclick="setOrientation('portrait', this)">A4 Portrait (Vertical)</button>
-          <button type="button" class="filter-btn" onclick="setOrientation('landscape', this)">A4 Landscape (Horizontal)</button>
+          <span class="filter-btn">All Designs</span>
         </div>
       </div>
       <h2 class="section-title" id="categoryHeading">Category Designs</h2>
@@ -413,14 +410,14 @@
   </div>
 
   <footer>
-    PG STUDIO • Custom A4 Portrait &amp; Landscape Photo Frames
+    PG STUDIO • Custom A4 Photo Frames
     <button type="button" class="footer-donate-link" onclick="openDonateModal()">Donate Us</button>
   </footer>
 
   <script>
     // 1. SINGLE CASHFREE PAYMENT LINK FOR ALL ₹300 PHOTO FRAMES
     // Replace this URL once with your ₹300 Cashfree Payment Form / Link URL
-    const SINGLE_ORDER_LINK = "https://payments.cashfree.com/forms/frame350";
+    const SINGLE_ORDER_LINK = "https://payments.cashfree.com/forms/pgstudio-300";
 
     // 2. CASHFREE DONATION LINKS (Replace each URL with your exact Cashfree Payment Link for that amount)
     const donationTiers = [
@@ -475,53 +472,55 @@
     // 4. YOUR FRAME TEMPLATES (6 per category — all use SINGLE_ORDER_LINK above)
     const frames = [
       // Birthday Photo Frame (6)
-      { code: "BD-01", category: "birthday", orientation: "portrait", title: "Festive Birthday Portrait", image: "images/BD-01.png" },
-      { code: "BD-02", category: "birthday", orientation: "landscape", title: "Party Memories Landscape", image: "images/BD-02.png" },
-      { code: "BD-03", category: "birthday", orientation: "portrait", title: "Golden Celebration Frame", image: "images/BD-03.png" },
-      { code: "BD-04", category: "birthday", orientation: "landscape", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
-      { code: "BD-05", category: "birthday", orientation: "portrait", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
-      { code: "BD-06", category: "birthday", orientation: "landscape", title: "Joyful Milestone Panorama", image: "images/BD-06.png" },
+      { code: "BD-01", category: "birthday", title: "Festive Birthday Design", image: "images/BD-01.png" },
+      { code: "BD-02", category: "birthday", title: "Party Memories Design", image: "images/BD-02.png" },
+      { code: "BD-03", category: "birthday", title: "Golden Celebration Frame", image: "images/BD-03.png" },
+      { code: "BD-04", category: "birthday", title: "Sweet Cake & Balloons Collage", image: "images/BD-04.png" },
+      { code: "BD-05", category: "birthday", title: "Birthday Wishes Classic", image: "images/BD-05.png" },
+      { code: "BD-06", category: "birthday", title: "Joyful Milestone Design", image: "images/BD-06.png" },
 
       // Kids Photo Frame (6)
-      { code: "KD-01", category: "kids", orientation: "portrait", title: "Little Star Kids Portrait", image: "images/KD-01.png" },
-      { code: "KD-02", category: "kids", orientation: "landscape", title: "Playful Moments Landscape", image: "images/KD-02.png" },
-      { code: "KD-03", category: "kids", orientation: "portrait", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
-      { code: "KD-04", category: "kids", orientation: "landscape", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
-      { code: "KD-05", category: "kids", orientation: "portrait", title: "First Year Milestone Frame", image: "images/KD-05.png" },
-      { code: "KD-06", category: "kids", orientation: "landscape", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
+      { code: "KD-01", category: "kids", title: "Little Star Kids Design", image: "images/KD-01.png" },
+      { code: "KD-02", category: "kids", title: "Playful Moments Design", image: "images/KD-02.png" },
+      { code: "KD-03", category: "kids", title: "Pastel Cloud & Rainbow Frame", image: "images/KD-03.png" },
+      { code: "KD-04", category: "kids", title: "Storybook Childhood Collage", image: "images/KD-04.png" },
+      { code: "KD-05", category: "kids", title: "First Year Milestone Frame", image: "images/KD-05.png" },
+      { code: "KD-06", category: "kids", title: "Happy Kiddo Adventure", image: "images/KD-06.png" },
 
       // Wedding Photo Frame (6)
-      { code: "WD-01", category: "wedding", orientation: "portrait", title: "Royal Bridal Portrait", image: "images/WD-01.png" },
-      { code: "WD-02", category: "wedding", orientation: "landscape", title: "Golden Floral Landscape", image: "images/WD-02.png" },
-      { code: "WD-03", category: "wedding", orientation: "portrait", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
-      { code: "WD-04", category: "wedding", orientation: "landscape", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
-      { code: "WD-05", category: "wedding", orientation: "portrait", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
-      { code: "WD-06", category: "wedding", orientation: "landscape", title: "Grand Wedding Memories", image: "images/WD-06.png" },
+      { code: "WD-01", category: "wedding", title: "Royal Bridal Design", image: "images/WD-01.png" },
+      { code: "WD-02", category: "wedding", title: "Golden Floral Design", image: "images/WD-02.png" },
+      { code: "WD-03", category: "wedding", title: "Classic Ivory & Gold Frame", image: "images/WD-03.png" },
+      { code: "WD-04", category: "wedding", title: "Forever Together Couple Frame", image: "images/WD-04.png" },
+      { code: "WD-05", category: "wedding", title: "Elegant Rose Keepsake", image: "images/WD-05.png" },
+      { code: "WD-06", category: "wedding", title: "Grand Wedding Memories", image: "images/WD-06.png" },
 
       // Moonlight Photo Frame (6)
-      { code: "ML-01", category: "moonlight", orientation: "portrait", title: "Midnight Glow Portrait", image: "images/ML-01.png" },
-      { code: "ML-02", category: "moonlight", orientation: "landscape", title: "Starlit Horizon Landscape", image: "images/ML-02.png" },
-      { code: "ML-03", category: "moonlight", orientation: "portrait", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
-      { code: "ML-04", category: "moonlight", orientation: "landscape", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
-      { code: "ML-05", category: "moonlight", orientation: "portrait", title: "Celestial Calm Portrait", image: "images/ML-05.png" },
-      { code: "ML-06", category: "moonlight", orientation: "landscape", title: "Quiet Evening Panorama", image: "images/ML-06.png" },
+      { code: "ML-01", category: "moonlight", title: "Midnight Glow Design", image: "images/ML-01.png" },
+      { code: "ML-02", category: "moonlight", title: "Starlit Horizon Design", image: "images/ML-02.png" },
+      { code: "ML-03", category: "moonlight", title: "Crescent Moon Dream Frame", image: "images/ML-03.png" },
+      { code: "ML-04", category: "moonlight", title: "Silver Night Sky Collage", image: "images/ML-04.png" },
+      { code: "ML-05", category: "moonlight", title: "Celestial Calm Design", image: "images/ML-05.png" },
+      { code: "ML-06", category: "moonlight", title: "Quiet Evening Design", image: "images/ML-06.png" },
 
       // Friendship Photo Frame (6)
-      { code: "FR-01", category: "friendship", orientation: "portrait", title: "Best Friends Portrait", image: "images/FR-01.png" },
-      { code: "FR-02", category: "friendship", orientation: "landscape", title: "Squad Collage Landscape", image: "images/FR-02.png" },
-      { code: "FR-03", category: "friendship", orientation: "portrait", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
-      { code: "FR-04", category: "friendship", orientation: "landscape", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
-      { code: "FR-05", category: "friendship", orientation: "portrait", title: "True Friends Forever Frame", image: "images/FR-05.png" },
-      { code: "FR-06", category: "friendship", orientation: "landscape", title: "Group Laughs Wide Frame", image: "images/FR-06.png" },
+      { code: "FR-01", category: "friendship", title: "Best Friends Design", image: "images/FR-01.png" },
+      { code: "FR-02", category: "friendship", title: "Squad Collage Design", image: "images/FR-02.png" },
+      { code: "FR-03", category: "friendship", title: "Terracotta & Sage Bond Frame", image: "images/FR-03.png" },
+      { code: "FR-04", category: "friendship", title: "Unforgettable Trip Memories", image: "images/FR-04.png" },
+      { code: "FR-05", category: "friendship", title: "True Friends Forever Frame", image: "images/FR-05.png" },
+      { code: "FR-06", category: "friendship", title: "Group Laughs Frame", image: "images/FR-06.png" },
 
       // Death Photo Frame (6)
-      { code: "DT-01", category: "death", orientation: "portrait", title: "In Loving Memory Portrait", image: "images/DT-01.png" },
-      { code: "DT-02", category: "death", orientation: "landscape", title: "Eternal Tribute Landscape", image: "images/DT-02.png" },
-      { code: "DT-03", category: "death", orientation: "portrait", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
+      { code: "DT-01", category: "death", title: "In Loving Memory Design", image: "images/DT-01.png" },
+      { code: "DT-02", category: "death", title: "Eternal Tribute Design", image: "images/DT-02.png" },
+      { code: "DT-03", category: "death", title: "Peaceful Lily Remembrance", image: "images/DT-03.png" },
+      { code: "DT-04", category: "death", title: "Always in Our Hearts Frame", image: "images/DT-04.png" },
+      { code: "DT-05", category: "death", title: "Serene Tribute Keepsake", image: "images/DT-05.png" },
+      { code: "DT-06", category: "death", title: "Fond Memories Memorial", image: "images/DT-06.png" }
     ];
 
     let activeCategory = null;
-    let activeOrientation = "all";
 
     function updateTopShareLink() {
       const siteUrl = window.location.href;
@@ -576,10 +575,8 @@
 
     function openCategory(catId, pushState = true) {
       activeCategory = catId;
-      activeOrientation = "all";
-      document.querySelectorAll(".filter-btn").forEach((b, i) => b.classList.toggle("active", i === 0));
       const catObj = categories.find(c => c.id === catId);
-      document.getElementById("categoryHeading").textContent = catObj.title + " — A4 Templates";
+      document.getElementById("categoryHeading").textContent = catObj.title + " — All Designs";
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("categoryView").classList.remove("hidden");
       if (pushState && window.history && window.history.pushState) {
@@ -615,31 +612,20 @@
       }
     });
 
-    function setOrientation(type, btn) {
-      activeOrientation = type;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderFrames();
-    }
-
     function renderFrames() {
       const grid = document.getElementById("framesGrid");
       grid.innerHTML = "";
-      const filtered = frames.filter(f =>
-        f.category === activeCategory &&
-        (activeOrientation === "all" || f.orientation === activeOrientation)
-      );
+      const filtered = frames.filter(f => f.category === activeCategory);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="color:#64748b;">No frames in this orientation yet.</p>`;
+        grid.innerHTML = `<p style="color:#64748b;">No designs in this category yet.</p>`;
         return;
       }
 
       const siteUrl = window.location.href;
 
       filtered.forEach(f => {
-        const label = f.orientation === "portrait" ? "A4 Portrait" : "A4 Landscape";
-        const shareMsg = encodeURIComponent(`Look at this A4 Photo Frame from PG STUDIO: ${f.title} (Code: ${f.code}) - ${siteUrl}`);
+        const shareMsg = encodeURIComponent(`Look at this Photo Frame from PG STUDIO: ${f.title} (Code: ${f.code}) - ${siteUrl}`);
         const shareUrl = `https://api.whatsapp.com/send?text=${shareMsg}`;
 
         grid.innerHTML += `
@@ -648,9 +634,9 @@
               <img src="${f.image}" alt="${f.title}" loading="lazy" />
             </div>
             <div class="frame-info">
-              <span class="badge ${f.orientation}">${label} • Code: ${f.code}</span>
+              <span class="badge">All Designs • Code: ${f.code}</span>
               <div class="frame-title">${f.title}</div>
-              <div class="frame-sub">A4 Print Ready • Tap image to zoom</div>
+              <div class="frame-sub">Print Ready • Tap image to zoom</div>
               <div class="card-actions">
                 <a class="order-btn" href="${SINGLE_ORDER_LINK}" target="_blank" rel="noopener">Order Now</a>
                 <a class="share-btn" href="${shareUrl}" target="_blank" rel="noopener">Share on WhatsApp</a>
