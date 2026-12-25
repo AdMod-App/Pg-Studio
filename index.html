@@ -637,7 +637,7 @@
       if (!grid) return;
 
       grid.innerHTML = CATEGORIES.map((cat) => {
-        const localSrc = `images/${cat.id}/1.jpg`;
+        const localSrc = `images/${cat.id}/1.png`;
         const fallbackSrc = getFallbackImage(cat.name, cat.color);
         return `
           <button type="button" onclick="openCategoryById('${cat.id}')" class="text-left group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:border-brand-300 transition-all flex flex-col">
@@ -686,7 +686,7 @@
       const cards = [];
       for (let i = 1; i <= 6; i++) {
         const title = `${cat.name} #${i}`;
-        const localSrc = `images/${cat.id}/${i}.jpg`;
+        const localSrc = `images/${cat.id}/${i}.png`;
         const fallbackSrc = getFallbackImage(title, cat.color);
         cards.push(`
           <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
