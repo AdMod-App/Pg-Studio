@@ -672,6 +672,10 @@
       const cat = CATEGORIES.find((c) => c.id === categoryId);
       if (!cat) return;
 
+      if (window.location.hash !== '#' + catId) {
+    history.pushState({ view: 'category', catId: catId }, '', '#' + catId);
+  }
+
       document.getElementById('categories-view').classList.add('hidden');
       document.getElementById('templates-view').classList.remove('hidden');
 
