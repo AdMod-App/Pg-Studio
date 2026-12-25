@@ -514,8 +514,8 @@
     };
 
     /**
-     * Six Photo Frame Categories with case-safe lowercase image paths (images/<category>/<1..6>.jpg)
-     * plus clean SVG/placehold.co fallback URLs so images always render cleanly on GitHub Pages.
+     * Six Photo Frame Categories with case-safe lowercase image paths (images/<category>/<1..6>.png)
+     * plus clean placehold.co fallback URLs so images always render cleanly on GitHub Pages.
      */
     const CATEGORIES = [
       {
@@ -667,11 +667,11 @@
 
     /**
      * Open a specific category and display its 6 templates.
+     * Supports Browser / Phone Back button via History API.
      */
-    function openCategoryById(categoryId) {
+    function openCategoryById(categoryId, fromPopState = false) {
       const cat = CATEGORIES.find((c) => c.id === categoryId);
       if (!cat) return;
-
 
       document.getElementById('categories-view').classList.add('hidden');
       document.getElementById('templates-view').classList.remove('hidden');
@@ -716,7 +716,7 @@
         `);
       }
       grid.innerHTML = cards.join('');
-      
+
       // Push a browser history entry so the Back button returns to categories instead of closing the site
       if (!fromPopState && window.location.hash !== `#${categoryId}`) {
         history.pushState({ view: 'category', catId: categoryId }, '', `#${categoryId}`);
@@ -728,11 +728,11 @@
     /**
      * Return to the 6-category home view.
      */
-    function showCategoriesView(event) {
+    function showCategoriesView(event, fromPopState = false) {
       if (event) event.preventDefault();
       document.getElementById('templates-view').classList.add('hidden');
       document.getElementById('categories-view').classList.remove('hidden');
-      
+
       // If triggered by the on-page Back button / logo click, step back cleanly in history
       const isCategoryHash = CATEGORIES.some((c) => `#${c.id}` === window.location.hash);
       if (!fromPopState && isCategoryHash) {
@@ -817,11 +817,31 @@
     }
 
     /**
+     * Listen for phone / browser Back button.
+     */
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.view === 'category') {
+        openCategoryById(event.state.catId, true);
+      } else {
+        showCategoriesView(null, true);
+      }
+    });
+
+    /**
      * Initialize page on load.
      */
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('current-year').textContent = new Date().getFullYear();
       renderCategories();
+
+      // Open category directly if URL already has a category hash (e.g. #birthday)
+      const initialHash = window.location.hash.replace('#', '');
+      if (CATEGORIES.some((c) => c.id === initialHash)) {
+        history.replaceState({ view: 'category', catId: initialHash }, '', `#${initialHash}`);
+        openCategoryById(initialHash, true);
+      } else {
+        history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search);
+      }
 
       // Close modals when clicking backdrop
       ['lightbox-modal', 'checkout-modal', 'policy-modal', 'contact-modal'].forEach((id) => {
