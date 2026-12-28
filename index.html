@@ -40,7 +40,6 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    /* Smooth fade-in animation for view switching and modals */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -48,7 +47,6 @@
     .animate-fade-in {
       animation: fadeIn 0.25s ease-out forwards;
     }
-    /* Subtle aspect ratio container for A4 portrait frame cards */
     .a4-ratio {
       aspect-ratio: 210 / 297;
     }
@@ -59,10 +57,8 @@
   <!-- ==================== TOP NAVIGATION BAR ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
       <a href="#home" onclick="showCategoriesView(event)" class="flex items-center gap-2.5 group">
         <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm group-hover:bg-brand-700 transition-colors">
-          <!-- Frame Icon SVG -->
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
@@ -75,15 +71,14 @@
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
         <a href="#catalog" onclick="showCategoriesView()" class="hover:text-brand-600 transition-colors">Catalog</a>
         <a href="#plans" class="hover:text-brand-600 transition-colors">Template Pass</a>
+        <button type="button" onclick="openPolicyModal('about')" class="hover:text-brand-600 transition-colors">About</button>
         <button type="button" onclick="openPolicyModal('cancellation')" class="hover:text-brand-600 transition-colors">AutoPay Policy</button>
         <button type="button" onclick="openContactModal()" class="hover:text-brand-600 transition-colors">Contact</button>
       </nav>
 
-      <!-- Header CTA -->
       <div class="flex items-center gap-2">
         <a href="#plans" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-semibold hover:bg-brand-700 shadow-sm transition-all">
           <span>Get Template Pass</span>
@@ -102,7 +97,6 @@
       </div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="grid lg:grid-cols-12 gap-10 items-center">
-          <!-- Left Copy -->
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-indigo-100">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -112,7 +106,7 @@
               PG STUDIO — Custom A4 Photo Frames &amp; <span class="text-indigo-300">Digital Template Pass</span>
             </h1>
             <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-              Browse print-ready A4 photo frame designs across 6 popular categories. Purchase individual templates anytime or subscribe to the <strong>All-Access Template Pass</strong> for weekly new designs via secure UPI AutoPay.
+              Browse print-ready A4 photo frame designs across 6 popular categories. Purchase individual templates anytime or subscribe to the <strong>All-Access Template Pass</strong> for weekly new designs via Cashfree UPI AutoPay.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a href="#plans" class="px-6 py-3 rounded-xl bg-white text-brand-900 font-bold text-sm hover:bg-indigo-50 shadow-lg transition-all">
@@ -124,7 +118,7 @@
             </div>
           </div>
 
-          <!-- Right Highlight Card: All-Access Template Pass Banner -->
+          <!-- Right Highlight Card -->
           <div class="lg:col-span-5">
             <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-7 shadow-2xl space-y-5">
               <div class="flex items-center justify-between gap-2">
@@ -167,10 +161,8 @@
       </div>
     </section>
 
-    <!-- ==================== CATALOG SECTION (6 CATEGORIES / TEMPLATE GRID) ==================== -->
+    <!-- ==================== CATALOG SECTION ==================== -->
     <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-
-      <!-- View 1: All 6 Category Cards -->
       <div id="categories-view" class="space-y-8 animate-fade-in">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
@@ -181,13 +173,9 @@
             6 Categories &bull; 36 Templates
           </span>
         </div>
-
-        <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically by JavaScript -->
-        </div>
+        <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
 
-      <!-- View 2: Selected Category Templates -->
       <div id="templates-view" class="hidden space-y-8 animate-fade-in">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div class="space-y-2">
@@ -199,19 +187,15 @@
           </div>
           <div class="flex items-center gap-2 self-start sm:self-center">
             <button type="button" id="share-category-wa-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12.99 2.06 1.3 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.65-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
               <span>Share Category</span>
             </button>
           </div>
         </div>
-
-        <div id="template-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically by JavaScript -->
-        </div>
+        <div id="template-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- ==================== SUBSCRIPTION PLANS SECTION (CASHFREE UPI AUTOPAY READY) ==================== -->
+    <!-- ==================== SUBSCRIPTION PLANS SECTION ==================== -->
     <section id="plans" class="bg-slate-100/80 border-y border-slate-200 py-14 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
@@ -223,7 +207,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          <!-- Plan 1: Weekly Pass -->
+          <!-- Weekly -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col">
             <div class="mb-4">
               <h3 class="text-lg font-bold text-slate-900">Weekly Template Pass</h3>
@@ -247,7 +231,7 @@
             </p>
           </div>
 
-          <!-- Plan 2: Monthly Pass (Recommended) -->
+          <!-- Monthly -->
           <div class="bg-white rounded-2xl border-2 border-brand-600 p-6 sm:p-7 shadow-lg flex flex-col relative">
             <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold tracking-wide shadow">
               BEST VALUE
@@ -274,7 +258,7 @@
             </p>
           </div>
 
-          <!-- Plan 3: One-Time Single Template -->
+          <!-- Single -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col">
             <div class="mb-4">
               <h3 class="text-lg font-bold text-slate-900">Single Template Purchase</h3>
@@ -299,12 +283,11 @@
           </div>
         </div>
 
-        <!-- Explicit AutoPay Disclosure Box for Cashfree Reviewers -->
         <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <h4 class="text-sm font-bold text-slate-900">UPI AutoPay Mandate &amp; Cancellation Disclosure</h4>
             <p class="text-xs text-slate-600 leading-relaxed max-w-4xl">
-              Recurring subscriptions (<strong>Weekly Pass ₹99/week</strong> and <strong>Monthly Pass ₹199/month</strong>) are processed securely via Cashfree Payments using UPI AutoPay. You will receive a pre-debit notification before every renewal as per RBI/NPCI guidelines. You may cancel your recurring mandate anytime directly inside your UPI app (PhonePe, Google Pay, Paytm, BHIM) under <em>Autopay / Mandates</em>, or by contacting our support team.
+              Recurring subscriptions (<strong>Weekly Pass ₹99/week</strong> and <strong>Monthly Pass ₹199/month</strong>) are processed securely via Cashfree Payments using UPI AutoPay. Pre-debit notifications are sent per RBI/NPCI guidelines. Cancel anytime inside your UPI app (PhonePe, Google Pay, Paytm, BHIM) under <em>Autopay / Mandates</em> or via support.
             </p>
           </div>
           <button type="button" onclick="openPolicyModal('cancellation')" class="shrink-0 px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
@@ -320,20 +303,18 @@
   <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
-        <!-- Business Identity -->
         <div class="md:col-span-5 space-y-3">
           <h3 class="text-lg font-extrabold text-white tracking-tight">PG STUDIO</h3>
           <p class="text-sm text-slate-400 leading-relaxed">
-            Operated by <strong class="text-slate-200">PG STUDIO</strong><br />
-            Lokhandwala, Andheri, Mumbai, India
+            Operated by <strong class="text-slate-200">Uttam Kumar Jena</strong> (PG STUDIO)<br />
+            Tala Samal Sahi, Pochalundi, Buguda block, Ganjam district, Odisha, India
           </p>
           <div class="text-xs text-slate-400 space-y-1 pt-1">
-            <p>Support Email: <a href="mailto:pgstudio.wb5te@slmail.me" class="text-indigo-300 hover:underline">pgstudio.wb5te@slmail.me</a></p>
-            <p>Support Phone: <a href="tel:+919000090000" class="text-indigo-300 hover:underline">+91 90000 90000</a> (Mon–Sat, 10 AM – 6 PM IST)</p>
+            <p>Support Email: <a id="footer-email-link" href="mailto:support@pgstudio.example" class="text-indigo-300 hover:underline">support@pgstudio.example</a></p>
+            <p>Support Phone: <a id="footer-phone-link" href="tel:+910000000000" class="text-indigo-300 hover:underline">Update before going live</a> (Mon–Sat, 10 AM – 6 PM IST)</p>
           </div>
         </div>
 
-        <!-- Quick Categories -->
         <div class="md:col-span-3 space-y-2.5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Categories</h4>
           <ul class="space-y-2 text-sm">
@@ -346,10 +327,10 @@
           </ul>
         </div>
 
-        <!-- Compliance Policy Links -->
         <div class="md:col-span-4 space-y-2.5">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Policies &amp; Support</h4>
           <ul class="space-y-2 text-sm">
+            <li><button type="button" onclick="openPolicyModal('about')" class="hover:text-white transition-colors text-left">About Us</button></li>
             <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-white transition-colors text-left">Terms &amp; Conditions</button></li>
             <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-white transition-colors text-left">Privacy Policy</button></li>
             <li><button type="button" onclick="openPolicyModal('refund')" class="hover:text-white transition-colors text-left">Refund Policy</button></li>
@@ -366,7 +347,7 @@
     </div>
   </footer>
 
-  <!-- ==================== LIGHTBOX MODAL (No empty src on initial load) ==================== -->
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
     <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200">
@@ -378,7 +359,6 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <!-- Image container populated dynamically ONLY when opened -->
       <div id="lightbox-image-container" class="bg-slate-100 p-4 flex items-center justify-center max-h-[65vh] overflow-auto"></div>
       <div class="px-5 py-4 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <button type="button" id="lightbox-wa-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
@@ -405,17 +385,20 @@
           <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Selected Plan</p>
           <p id="checkout-plan-name" class="text-lg font-bold text-slate-900 mt-1">Monthly Template Pass</p>
           <p id="checkout-plan-price" class="text-2xl font-extrabold text-brand-700 mt-1">₹199 / month</p>
-          <p id="checkout-plan-note" class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Auto-renews monthly via UPI AutoPay. You can cancel anytime from your UPI app or by emailing pgstudio.wb5te@slmail.me.
-          </p>
+          <p id="checkout-plan-note" class="text-xs text-slate-600 mt-2 leading-relaxed"></p>
         </div>
 
-        <div class="text-xs text-slate-600 space-y-1.5">
-          <p>By continuing, you agree to our
-            <button type="button" onclick="openPolicyModal('terms')" class="text-brand-600 font-semibold hover:underline">Terms &amp; Conditions</button>,
-            <button type="button" onclick="openPolicyModal('refund')" class="text-brand-600 font-semibold hover:underline">Refund Policy</button>, and
-            <button type="button" onclick="openPolicyModal('cancellation')" class="text-brand-600 font-semibold hover:underline">Cancellation &amp; AutoPay Policy</button>.
-          </p>
+        <div class="space-y-2 text-xs text-slate-600">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input id="checkout-consent" type="checkbox" class="mt-0.5 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+            <span>
+              I agree to the
+              <button type="button" onclick="openPolicyModal('terms')" class="text-brand-600 font-semibold hover:underline">Terms</button>,
+              <button type="button" onclick="openPolicyModal('refund')" class="text-brand-600 font-semibold hover:underline">Refund Policy</button>, and
+              <button type="button" onclick="openPolicyModal('cancellation')" class="text-brand-600 font-semibold hover:underline">UPI AutoPay Mandate Policy</button>.
+            </span>
+          </label>
+          <p id="checkout-error" class="hidden text-rose-600 font-medium">Please tick the consent box above before proceeding.</p>
         </div>
 
         <a id="checkout-proceed-link" href="#" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-colors">
@@ -437,9 +420,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div id="policy-modal-body" class="p-6 overflow-y-auto text-sm text-slate-700 space-y-4 leading-relaxed">
-        <!-- Populated dynamically -->
-      </div>
+      <div id="policy-modal-body" class="p-6 overflow-y-auto text-sm text-slate-700 space-y-4 leading-relaxed"></div>
       <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end shrink-0">
         <button type="button" onclick="closeModal('policy-modal')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors">
           Close
@@ -487,95 +468,72 @@
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    /**
-     * Configurable Cashfree Checkout URLs.
-     * Replace these placeholder URLs with your live Cashfree Subscription / Payment Link URLs.
-     */
-    const CHECKOUT_URL = 'https://payments.cashfree.com/forms/pg-pass';
+    // Replace these with your verified merchant contact details before Cashfree submission
+    const SUPPORT_EMAIL = 'support@pgstudio.example';
+    const SUPPORT_PHONE_DISPLAY = 'Update before going live';
+    const SUPPORT_PHONE_TEL = '';
+
+    // Optional backend endpoint that creates a Cashfree Subscription & returns { auth_url }
+    const SUBSCRIPTION_API_ENDPOINT = '';
+
+    // Plan-specific hosted checkout URLs (replace with your live Cashfree links)
+    const PLAN_URLS = {
+      weekly: 'https://payments.cashfree.com/forms/pg-studio-weekly',
+      monthly: 'https://payments.cashfree.com/forms/pg-studio-monthly',
+      single: 'https://payments.cashfree.com/forms/pg-studio-single'
+    };
+
     const PLAN_CONFIG = {
       weekly: {
+        key: 'weekly',
         name: 'Weekly Template Pass',
         price: '₹99 / week',
-        note: 'Auto-renews weekly via UPI AutoPay. You can cancel anytime from your UPI app or by emailing pgstudio.wb5te@slmail.me.',
-        url: CHECKOUT_URL
+        note: `Auto-renews weekly via UPI AutoPay. Cancel anytime in your UPI app or email ${SUPPORT_EMAIL}.`,
+        url: PLAN_URLS.weekly
       },
       monthly: {
+        key: 'monthly',
         name: 'Monthly Template Pass',
         price: '₹199 / month',
-        note: 'Auto-renews monthly via UPI AutoPay. You can cancel anytime from your UPI app or by emailing pgstudio.wb5te@slmail.me.',
-        url: CHECKOUT_URL
+        note: `Auto-renews monthly via UPI AutoPay. Cancel anytime in your UPI app or email ${SUPPORT_EMAIL}.`,
+        url: PLAN_URLS.monthly
       },
       single: {
+        key: 'single',
         name: 'Single A4 Template (One-Time)',
         price: '₹49 one-time',
         note: 'One-time digital purchase only. No recurring subscription or UPI AutoPay mandate.',
-        url: CHECKOUT_URL
+        url: PLAN_URLS.single
       }
     };
 
-    /**
-     * Six Photo Frame Categories with case-safe lowercase image paths (images/<category>/<1..6>.png)
-     * plus clean placehold.co fallback URLs so images always render cleanly on GitHub Pages.
-     */
     const CATEGORIES = [
-      {
-        id: 'birthday',
-        name: 'Birthday Photo Frame',
-        desc: 'Festive A4 birthday collage and portrait templates.',
-        color: '4f46e5',
-        accent: 'bg-indigo-50 text-indigo-700 border-indigo-100'
-      },
-      {
-        id: 'kids',
-        name: 'Kids Photo Frame',
-        desc: 'Playful and colorful milestone frames for children.',
-        color: '0284c7',
-        accent: 'bg-sky-50 text-sky-700 border-sky-100'
-      },
-      {
-        id: 'wedding',
-        name: 'Wedding Photo Frame',
-        desc: 'Elegant couple, anniversary, and marriage memory frames.',
-        color: 'be123c',
-        accent: 'bg-rose-50 text-rose-700 border-rose-100'
-      },
-      {
-        id: 'moonlight',
-        name: 'Moonlight Photo Frame',
-        desc: 'Dreamy glowing night-sky and moonlight portrait designs.',
-        color: '334155',
-        accent: 'bg-slate-100 text-slate-700 border-slate-200'
-      },
-      {
-        id: 'friendship',
-        name: 'Friendship Photo Frame',
-        desc: 'Best friends Forever (BFF) multi-photo A4 collage layouts.',
-        color: '059669',
-        accent: 'bg-emerald-50 text-emerald-700 border-emerald-100'
-      },
-      {
-        id: 'death',
-        name: 'Death Photo Frame',
-        desc: 'Respectful tribute and memorial A4 portrait frame templates.',
-        color: '475569',
-        accent: 'bg-slate-100 text-slate-800 border-slate-200'
-      }
+      { id: 'birthday', name: 'Birthday Photo Frame', desc: 'Festive A4 birthday collage and portrait templates.', color: '4f46e5' },
+      { id: 'kids', name: 'Kids Photo Frame', desc: 'Playful and colorful milestone frames for children.', color: '0284c7' },
+      { id: 'wedding', name: 'Wedding Photo Frame', desc: 'Elegant couple, anniversary, and marriage memory frames.', color: 'be123c' },
+      { id: 'moonlight', name: 'Moonlight Photo Frame', desc: 'Dreamy glowing night-sky and moonlight portrait designs.', color: '334155' },
+      { id: 'friendship', name: 'Friendship Photo Frame', desc: 'Best friends Forever (BFF) multi-photo A4 collage layouts.', color: '059669' },
+      { id: 'death', name: 'Death Photo Frame', desc: 'Respectful tribute and memorial A4 portrait frame templates.', color: '475569' }
     ];
 
-    /**
-     * Compliance Policy HTML content for Cashfree Subscriptions / UPI AutoPay review.
-     */
     const POLICIES = {
+      about: {
+        title: 'About PG STUDIO',
+        html: `
+          <p><strong>PG STUDIO</strong> is operated by <strong>Uttam Kumar Jena</strong> from Tala Samal Sahi, Pochalundi, Buguda block, Ganjam district, Odisha, India.</p>
+          <p>We provide print-ready digital A4 photo frame templates for celebrations, studio printing, and memorial keepsakes, delivered digitally via download, email, or WhatsApp.</p>
+          <p>Support hours: Monday–Saturday, 10:00 AM – 6:00 PM IST (${SUPPORT_EMAIL}).</p>
+        `
+      },
       terms: {
         title: 'Terms & Conditions',
         html: `
           <p><strong>Effective Date:</strong> December 2026</p>
-          <p>Welcome to <strong>PG STUDIO</strong>, operated by <strong>PG STUDIO</strong> (Lokhandwala, Andheri, Mumbai, India). By accessing this website or subscribing to our digital template plans, you agree to the following terms:</p>
+          <p><strong>PG STUDIO</strong> (operated by <strong>Uttam Kumar Jena</strong>, Ganjam, Odisha, India) supplies digital A4 photo frame templates.</p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Nature of Service:</strong> PG STUDIO provides digital A4 photo frame design templates for personal and studio printing purposes.</li>
-            <li><strong>Subscription Plans:</strong> Users may purchase a one-time template (₹49) or subscribe to our recurring <em>All-Access Template Pass</em> (Weekly Pass ₹99/week or Monthly Pass ₹199/month) via Cashfree UPI AutoPay.</li>
-            <li><strong>Permitted Use:</strong> Templates may be used for personal gifts or customer print jobs. Reselling or redistributing the raw template files publicly without permission is prohibited.</li>
-            <li><strong>Support:</strong> For billing or technical help, email <a href="mailto:pgstudio.wb5te@slmail.me" class="text-brand-600 underline">pgstudio.wb5te@slmail.me</a>.</li>
+            <li><strong>Plans:</strong> One-time template (₹49) or recurring <em>All-Access Template Pass</em> (₹99/week or ₹199/month) via Cashfree UPI AutoPay.</li>
+            <li><strong>Usage:</strong> Templates may be used for personal gifts or customer print jobs; public resale of raw template files is prohibited.</li>
+            <li><strong>Support:</strong> Contact <a href="mailto:${SUPPORT_EMAIL}" class="text-brand-600 underline">${SUPPORT_EMAIL}</a>.</li>
           </ul>
         `
       },
@@ -583,55 +541,40 @@
         title: 'Privacy Policy',
         html: `
           <p><strong>Effective Date:</strong> December 2026</p>
-          <p>At <strong>PG STUDIO</strong>, we respect your privacy and collect only the minimal information required to deliver your digital templates and customer support:</p>
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Information Collected:</strong> Name, email address, and mobile number when you contact us or place an order.</li>
-            <li><strong>Payment Security:</strong> All payments and UPI AutoPay mandates are processed directly by <strong>Cashfree Payments</strong>. We never store your UPI PIN, card number, or bank account credentials.</li>
-            <li><strong>Data Usage:</strong> Your details are used solely for order delivery, subscription notifications, and customer support. We do not sell your personal information to third parties.</li>
-          </ul>
+          <p>We collect only the name, email, and mobile number needed for template delivery, renewal notices, and support. All card/UPI AutoPay credentials are processed directly by <strong>Cashfree Payments</strong>.</p>
         `
       },
       refund: {
         title: 'Refund Policy',
         html: `
           <p><strong>Effective Date:</strong> December 2026</p>
-          <p>Because our A4 photo frame templates are delivered as instant digital assets:</p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Duplicate / Failed Charges:</strong> If your account is debited twice or a payment succeeds without access being granted, a full refund will be initiated to your original payment method within <strong>5–7 business days</strong>.</li>
-            <li><strong>Subscription Renewals:</strong> To avoid a renewal charge, please cancel your UPI AutoPay mandate before the next billing cycle date. If you experience a billing issue, contact <a href="mailto:pgstudio.wb5te@slmail.me" class="text-brand-600 underline">pgstudio.wb5te@slmail.me</a> within 48 hours of the debit.</li>
-            <li><strong>One-Time Digital Downloads:</strong> Once a digital template file has been delivered, it is generally non-refundable unless the file is corrupted or does not match the preview.</li>
+            <li><strong>Duplicate/Failed Charges:</strong> Refunded to the original payment method within <strong>5–7 business days</strong>.</li>
+            <li><strong>Renewals:</strong> Cancel your UPI AutoPay mandate before the next billing date to stop future debits.</li>
+            <li><strong>Digital Downloads:</strong> Delivered files are non-refundable unless corrupted or mismatched.</li>
           </ul>
         `
       },
       cancellation: {
         title: 'Cancellation & UPI AutoPay Mandate Policy',
         html: `
-          <p><strong>No Lock-In Period — Cancel Anytime</strong></p>
-          <p>Subscriptions to the PG STUDIO <strong>All-Access Template Pass</strong> (Weekly ₹99/week or Monthly ₹199/month) renew automatically via <strong>UPI AutoPay</strong> until cancelled. You are always in full control of your mandate:</p>
-          <h4 class="font-bold text-slate-900 pt-2">Option 1: Cancel Directly in Your UPI App (Instant)</h4>
+          <p>Subscriptions (₹99/week or ₹199/month) auto-renew via <strong>UPI AutoPay</strong> until cancelled.</p>
           <ol class="list-decimal pl-5 space-y-1.5">
             <li>Open your UPI app (PhonePe, Google Pay, Paytm, or BHIM).</li>
-            <li>Go to <strong>Profile &rarr; Autopay / Mandates / Recurring Payments</strong>.</li>
-            <li>Select <strong>PG STUDIO</strong>.</li>
-            <li>Tap <strong>Cancel / Revoke Mandate</strong> and confirm with your UPI PIN.</li>
+            <li>Go to <strong>Autopay / Mandates / Recurring Payments</strong>.</li>
+            <li>Select <strong>PG STUDIO</strong> and revoke the mandate.</li>
           </ol>
-          <h4 class="font-bold text-slate-900 pt-2">Option 2: Cancel via Support</h4>
-          <p>Email <a href="mailto:pgstudio.wb5te@slmail.me" class="text-brand-600 underline">pgstudio.wb5te@slmail.me</a> or call <strong>+91 90000 90000</strong> with your registered mobile number, and our team will cancel your subscription within 24 business hours. You will continue to have access until the end of your current paid billing period.</p>
+          <p class="pt-2">You can also email <a href="mailto:${SUPPORT_EMAIL}" class="text-brand-600 underline">${SUPPORT_EMAIL}</a> for assistance within 24 business hours. Access continues through the current paid period.</p>
         `
       }
     };
 
-    /**
-     * Build a reliable fallback placeholder URL for any missing local GitHub Pages image.
-     */
+    let activeCheckoutPlan = PLAN_CONFIG.monthly;
+
     function getFallbackImage(label, hexColor) {
-      const encoded = encodeURIComponent(label);
-      return `https://placehold.co/600x848/${hexColor}/ffffff?text=${encoded}`;
+      return `https://placehold.co/600x848/${hexColor}/ffffff?text=${encodeURIComponent(label)}`;
     }
 
-    /**
-     * Render the 6 Category Cards on the home screen.
-     */
     function renderCategories() {
       const grid = document.getElementById('category-grid');
       if (!grid) return;
@@ -642,9 +585,7 @@
         return `
           <button type="button" onclick="openCategoryById('${cat.id}')" class="text-left group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg hover:border-brand-300 transition-all flex flex-col">
             <div class="a4-ratio w-full bg-slate-100 overflow-hidden relative">
-              <img src="${localSrc}"
-                   alt="${cat.name} preview"
-                   loading="lazy"
+              <img src="${localSrc}" alt="${cat.name} preview" loading="lazy"
                    onerror="this.onerror=null; this.src='${fallbackSrc}';"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
@@ -656,32 +597,24 @@
                 <h3 class="text-lg font-bold text-slate-900 group-hover:text-brand-600 transition-colors">${cat.name}</h3>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1">${cat.desc}</p>
               </div>
-              <div class="pt-3 flex items-center justify-between text-xs font-semibold text-brand-600">
-                <span>View Templates &rarr;</span>
-              </div>
+              <div class="pt-3 text-xs font-semibold text-brand-600">View Templates &rarr;</div>
             </div>
           </button>
         `;
       }).join('');
     }
 
-    /**
-     * Open a specific category and display its 6 templates.
-     * Supports Browser / Phone Back button via History API.
-     */
     function openCategoryById(categoryId, fromPopState = false) {
       const cat = CATEGORIES.find((c) => c.id === categoryId);
       if (!cat) return;
 
       document.getElementById('categories-view').classList.add('hidden');
       document.getElementById('templates-view').classList.remove('hidden');
-
       document.getElementById('active-category-title').textContent = cat.name;
       document.getElementById('active-category-desc').textContent = `${cat.desc} Click any template to open the full preview.`;
 
-      // Wire Share Category on WhatsApp button
-      const waCatBtn = document.getElementById('share-category-wa-btn');
-      waCatBtn.onclick = () => shareOnWhatsApp(`Check out ${cat.name} templates on PG STUDIO: ${window.location.href}`);
+      document.getElementById('share-category-wa-btn').onclick = () =>
+        shareOnWhatsApp(`Check out ${cat.name} templates on PG STUDIO: ${window.location.href}`);
 
       const grid = document.getElementById('template-grid');
       const cards = [];
@@ -692,15 +625,11 @@
         cards.push(`
           <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
             <button type="button" onclick="openLightbox('${title}', '${cat.name} • A4 Print-Ready', '${localSrc}', '${fallbackSrc}')" class="a4-ratio w-full bg-slate-100 overflow-hidden relative group text-left">
-              <img src="${localSrc}"
-                   alt="${title}"
-                   loading="lazy"
+              <img src="${localSrc}" alt="${title}" loading="lazy"
                    onerror="this.onerror=null; this.src='${fallbackSrc}';"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               <span class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition-colors flex items-center justify-center">
-                <span class="opacity-0 group-hover:opacity-100 px-3 py-1.5 rounded-lg bg-white/95 text-slate-900 text-xs font-bold shadow transition-opacity">
-                  Preview Frame
-                </span>
+                <span class="opacity-0 group-hover:opacity-100 px-3 py-1.5 rounded-lg bg-white/95 text-slate-900 text-xs font-bold shadow transition-opacity">Preview Frame</span>
               </span>
             </button>
             <div class="p-4 flex items-center justify-between gap-2">
@@ -708,7 +637,7 @@
                 <h4 class="text-sm font-bold text-slate-900 truncate">${title}</h4>
                 <p class="text-[11px] text-slate-500">A4 Portrait &bull; Digital Template</p>
               </div>
-              <button type="button" onclick="shareOnWhatsApp('Check out ${title} on PG STUDIO: ${window.location.href}')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors" title="Share on WhatsApp">
+              <button type="button" onclick="shareOnWhatsApp('Check out ${title} on PG STUDIO: ${window.location.href}')" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] font-semibold transition-colors">
                 WhatsApp
               </button>
             </div>
@@ -717,61 +646,41 @@
       }
       grid.innerHTML = cards.join('');
 
-      // Push a browser history entry so the Back button returns to categories instead of closing the site
       if (!fromPopState && window.location.hash !== `#${categoryId}`) {
         history.pushState({ view: 'category', catId: categoryId }, '', `#${categoryId}`);
       }
-
       document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    /**
-     * Return to the 6-category home view.
-     */
     function showCategoriesView(event, fromPopState = false) {
       if (event) event.preventDefault();
       document.getElementById('templates-view').classList.add('hidden');
       document.getElementById('categories-view').classList.remove('hidden');
 
-      // If triggered by the on-page Back button / logo click, step back cleanly in history
       const isCategoryHash = CATEGORIES.some((c) => `#${c.id}` === window.location.hash);
       if (!fromPopState && isCategoryHash) {
         history.back();
       }
     }
 
-    /**
-     * Open WhatsApp share link safely in a new tab.
-     */
     function shareOnWhatsApp(message) {
-      const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     }
 
-    /**
-     * Lightbox modal — dynamically creates the <img> only when opened
-     * so there is NEVER an empty src attribute on initial page load.
-     */
     function openLightbox(title, subtitle, localSrc, fallbackSrc) {
       document.getElementById('lightbox-title').textContent = title;
       document.getElementById('lightbox-subtitle').textContent = subtitle;
-
       const container = document.getElementById('lightbox-image-container');
       container.innerHTML = '';
       const img = document.createElement('img');
       img.alt = title;
       img.className = 'max-h-[60vh] w-auto rounded-lg shadow-md object-contain';
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = fallbackSrc;
-      };
+      img.onerror = function () { this.onerror = null; this.src = fallbackSrc; };
       img.src = localSrc;
       container.appendChild(img);
 
-      document.getElementById('lightbox-wa-btn').onclick = () => {
+      document.getElementById('lightbox-wa-btn').onclick = () =>
         shareOnWhatsApp(`Check out ${title} on PG STUDIO: ${window.location.href}`);
-      };
-
       document.getElementById('lightbox-modal').classList.remove('hidden');
     }
 
@@ -780,21 +689,43 @@
       document.getElementById('lightbox-image-container').innerHTML = '';
     }
 
-    /**
-     * Open Subscription / Checkout modal for the chosen plan.
-     */
     function openCheckoutModal(planKey) {
-      const plan = PLAN_CONFIG[planKey] || PLAN_CONFIG.monthly;
-      document.getElementById('checkout-plan-name').textContent = plan.name;
-      document.getElementById('checkout-plan-price').textContent = plan.price;
-      document.getElementById('checkout-plan-note').textContent = plan.note;
-      document.getElementById('checkout-proceed-link').href = plan.url;
+      activeCheckoutPlan = PLAN_CONFIG[planKey] || PLAN_CONFIG.monthly;
+      document.getElementById('checkout-plan-name').textContent = activeCheckoutPlan.name;
+      document.getElementById('checkout-plan-price').textContent = activeCheckoutPlan.price;
+      document.getElementById('checkout-plan-note').textContent = activeCheckoutPlan.note;
+      document.getElementById('checkout-consent').checked = false;
+      document.getElementById('checkout-error').classList.add('hidden');
+
+      const link = document.getElementById('checkout-proceed-link');
+      link.href = activeCheckoutPlan.url;
+      link.onclick = async (e) => {
+        if (!document.getElementById('checkout-consent').checked) {
+          e.preventDefault();
+          document.getElementById('checkout-error').classList.remove('hidden');
+          return;
+        }
+        if (SUBSCRIPTION_API_ENDPOINT) {
+          e.preventDefault();
+          try {
+            const res = await fetch(SUBSCRIPTION_API_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ plan: activeCheckoutPlan.key })
+            });
+            const data = await res.json();
+            if (data && data.auth_url) {
+              window.location.href = data.auth_url;
+              return;
+            }
+          } catch (_) { /* fall back to hosted URL */ }
+          window.open(activeCheckoutPlan.url, '_blank', 'noopener,noreferrer');
+        }
+      };
+
       document.getElementById('checkout-modal').classList.remove('hidden');
     }
 
-    /**
-     * Open a compliance policy modal.
-     */
     function openPolicyModal(policyKey) {
       const policy = POLICIES[policyKey];
       if (!policy) return;
@@ -803,9 +734,6 @@
       document.getElementById('policy-modal').classList.remove('hidden');
     }
 
-    /**
-     * Open Contact Us modal.
-     */
     function openContactModal() {
       document.getElementById('contact-status').classList.add('hidden');
       document.getElementById('contact-modal').classList.remove('hidden');
@@ -816,9 +744,6 @@
       if (el) el.classList.add('hidden');
     }
 
-    /**
-     * Listen for phone / browser Back button.
-     */
     window.addEventListener('popstate', (event) => {
       if (event.state && event.state.view === 'category') {
         openCategoryById(event.state.catId, true);
@@ -827,14 +752,20 @@
       }
     });
 
-    /**
-     * Initialize page on load.
-     */
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      const emailLink = document.getElementById('footer-email-link');
+      emailLink.href = `mailto:${SUPPORT_EMAIL}`;
+      emailLink.textContent = SUPPORT_EMAIL;
+
+      const phoneLink = document.getElementById('footer-phone-link');
+      phoneLink.textContent = SUPPORT_PHONE_DISPLAY;
+      if (SUPPORT_PHONE_TEL) phoneLink.href = `tel:${SUPPORT_PHONE_TEL}`;
+      else phoneLink.removeAttribute('href');
+
       renderCategories();
 
-      // Open category directly if URL already has a category hash (e.g. #birthday)
       const initialHash = window.location.hash.replace('#', '');
       if (CATEGORIES.some((c) => c.id === initialHash)) {
         history.replaceState({ view: 'category', catId: initialHash }, '', `#${initialHash}`);
@@ -843,7 +774,6 @@
         history.replaceState({ view: 'home' }, '', window.location.pathname + window.location.search);
       }
 
-      // Close modals when clicking backdrop
       ['lightbox-modal', 'checkout-modal', 'policy-modal', 'contact-modal'].forEach((id) => {
         const modal = document.getElementById(id);
         modal.addEventListener('click', (e) => {
@@ -854,7 +784,6 @@
         });
       });
 
-      // Handle demo Contact Us form submission without alert()
       const contactForm = document.getElementById('contact-form');
       contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
