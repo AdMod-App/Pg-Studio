@@ -307,11 +307,11 @@
           <h3 class="text-lg font-extrabold text-white tracking-tight">PG STUDIO</h3>
           <p class="text-sm text-slate-400 leading-relaxed">
             Operated by <strong class="text-slate-200">Uttam Kumar Jena</strong> (PG STUDIO)<br />
-            Lokhandwala, Andheri, Mumbai,400053, India.
+            Tala Samal Sahi, Pochalundi, Buguda block, Ganjam district, Odisha, India
           </p>
           <div class="text-xs text-slate-400 space-y-1 pt-1">
             <p>Support Email: <a id="footer-email-link" href="mailto:pgstudio.contact@gmail.com" class="text-indigo-300 hover:underline">pgstudio.contact@gmail.com</a></p>
-            <p>Support Phone: <a id="footer-phone-link" href="tel:+918249655810" class="text-indigo-300 hover:underline">+91 8249655810</a> (Mon–Sat, 10 AM – 6 PM IST)</p>
+            <p>Support Phone: <a id="footer-phone-link" class="text-indigo-300 hover:underline">Update before going live</a> (Mon–Sat, 10 AM – 6 PM IST)</p>
           </div>
         </div>
 
@@ -440,7 +440,7 @@
       </div>
       <form id="contact-form" class="p-6 space-y-4">
         <p class="text-xs text-slate-600">
-          Questions about templates, orders, or cancelling your UPI AutoPay mandate? Send us a message and we will respond within 24 business hours.
+          Questions about templates, orders, or cancelling your UPI AutoPay mandate? Send us a message or email <a href="mailto:pgstudio.contact@gmail.com" class="text-brand-600 font-semibold underline">pgstudio.contact@gmail.com</a>. We respond within 24 business hours.
         </p>
         <div>
           <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
@@ -468,9 +468,9 @@
 
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    // Replace these with your verified merchant contact details before Cashfree submission
+    // Verified merchant contact details — fill in your active phone number before going live
     const SUPPORT_EMAIL = 'pgstudio.contact@gmail.com';
-    const SUPPORT_PHONE_DISPLAY = '+91 8249655810';
+    const SUPPORT_PHONE_DISPLAY = 'Update before going live';
     const SUPPORT_PHONE_TEL = '';
 
     // Optional backend endpoint that creates a Cashfree Subscription & returns { auth_url }
@@ -520,16 +520,16 @@
       about: {
         title: 'About PG STUDIO',
         html: `
-          <p><strong>PG STUDIO</strong> is operated by <strong>Uttam Kumar Jena</strong> from Lokhandwala, Andheri, Mumbai,400053, India.</p>
-          <p>We provide print-ready digital A4 photo frame templates for celebrations, studio printing, and memorial keepsakes, delivered digitally via download, email, or WhatsApp.</p>
-          <p>Support hours: Monday–Saturday, 10:00 AM – 6:00 PM IST (${SUPPORT_EMAIL}).</p>
+          <p><strong>PG STUDIO</strong> is operated by <strong>Uttam Kumar Jena</strong>. Our registered business address matches our merchant KYC records on file (Tala Samal Sahi, Pochalundi, Buguda block, Ganjam district, Odisha, India).</p>
+          <p>We provide print-ready digital A4 photo frame templates across six categories—Birthday, Kids, Wedding, Moonlight, Friendship, and Memorial—delivered digitally via download, email, or WhatsApp.</p>
+          <p>Customer support is available Monday–Saturday, 10:00 AM – 6:00 PM IST at <a href="mailto:${SUPPORT_EMAIL}" class="text-brand-600 underline">${SUPPORT_EMAIL}</a>${SUPPORT_PHONE_TEL ? ` and <strong>${SUPPORT_PHONE_DISPLAY}</strong>` : ''}.</p>
         `
       },
       terms: {
         title: 'Terms & Conditions',
         html: `
           <p><strong>Effective Date:</strong> December 2026</p>
-          <p><strong>PG STUDIO</strong> (operated by <strong>Uttam Kumar Jena</strong>, Ganjam, Odisha, India) supplies digital A4 photo frame templates.</p>
+          <p><strong>PG STUDIO</strong> (operated by <strong>Uttam Kumar Jena</strong>, Tala Samal Sahi, Pochalundi, Buguda block, Ganjam district, Odisha, India) supplies digital A4 photo frame templates.</p>
           <ul class="list-disc pl-5 space-y-1.5">
             <li><strong>Plans:</strong> One-time template (₹49) or recurring <em>All-Access Template Pass</em> (₹99/week or ₹199/month) via Cashfree UPI AutoPay.</li>
             <li><strong>Usage:</strong> Templates may be used for personal gifts or customer print jobs; public resale of raw template files is prohibited.</li>
@@ -549,22 +549,22 @@
         html: `
           <p><strong>Effective Date:</strong> December 2026</p>
           <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Duplicate/Failed Charges:</strong> Refunded to the original payment method within <strong>5–7 business days</strong>.</li>
-            <li><strong>Renewals:</strong> Cancel your UPI AutoPay mandate before the next billing date to stop future debits.</li>
-            <li><strong>Digital Downloads:</strong> Delivered files are non-refundable unless corrupted or mismatched.</li>
+            <li><strong>Duplicate or Failed Charges:</strong> Eligible duplicate debits or successful payments without access are refunded to the original payment method within <strong>5–7 business days</strong>.</li>
+            <li><strong>Recurring Renewals:</strong> Because UPI AutoPay mandates are bank/app-authorised, cancel at least 24 hours before the next scheduled debit to prevent renewal. Unauthorised or disputed debits can be reported to <a href="mailto:${SUPPORT_EMAIL}" class="text-brand-600 underline">${SUPPORT_EMAIL}</a> within 48 hours with your transaction ID.</li>
+            <li><strong>One-Time Digital Templates (₹49):</strong> Delivered digital files are non-refundable once accessed, except for corrupted files or material mismatch with the preview.</li>
           </ul>
         `
       },
       cancellation: {
         title: 'Cancellation & UPI AutoPay Mandate Policy',
         html: `
-          <p>Subscriptions (₹99/week or ₹199/month) auto-renew via <strong>UPI AutoPay</strong> until cancelled.</p>
+          <p>Recurring <strong>All-Access Template Pass</strong> plans (₹99/week or ₹199/month) renew via <strong>UPI AutoPay</strong> subject to RBI/NPCI pre-debit notifications until cancelled or revoked.</p>
           <ol class="list-decimal pl-5 space-y-1.5">
             <li>Open your UPI app (PhonePe, Google Pay, Paytm, or BHIM).</li>
             <li>Go to <strong>Autopay / Mandates / Recurring Payments</strong>.</li>
-            <li>Select <strong>PG STUDIO</strong> and revoke the mandate.</li>
+            <li>Select <strong>PG STUDIO</strong> and revoke or cancel the mandate.</li>
           </ol>
-          <p class="pt-2">You can also email <a href="mailto:${SUPPORT_EMAIL}" class="text-brand-600 underline">${SUPPORT_EMAIL}</a> for assistance within 24 business hours. Access continues through the current paid period.</p>
+          <p class="pt-2">You can also request cancellation help via <a href="mailto:${SUPPORT_EMAIL}" class="text-brand-600 underline">${SUPPORT_EMAIL}</a> with your registered mobile number and order ID (response within 24 business hours). Benefits remain active through the current paid billing cycle; if a renewal fails or goes on hold, access pauses until resolved.</p>
         `
       }
     };
